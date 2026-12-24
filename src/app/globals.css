@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* modelgear's own colours. Blue means light, plum means heavy, green means a group you made. */
+:root {
+  color-scheme: light;
+  --background: #eef1f4;
+  --foreground: #1b2430;
+  --sheet: #ffffff;
+  --muted: #e0e6ec;
+  --muted-foreground: #4c5866;
+  --line: #cdd5dd;
+  --ring: #1f74ad;
+  --light: #1f74ad;
+  --heavy: #7a2e4d;
+  --own: #4c6a1f;
+  --pen: #c2406c;
+  /* Charts: modelgear, then what it is compared with, then two paler greys. */
+  --mark: #c2406c;
+  --plain: #8592a0;
+  --plain-2: #adb8c3;
+  --plain-3: #ccd5dd;
+  --better: #3c8fc7;
+  --worse: #e08a3c;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #18202a;
+  --foreground: #e9eef3;
+  --sheet: #212b37;
+  --muted: #2b3745;
+  --muted-foreground: #abb7c4;
+  --line: #3a4857;
+  --ring: #7cc0ec;
+  --light: #7cc0ec;
+  --heavy: #eb9dba;
+  --own: #b5d67c;
+  --pen: #eb9dba;
+  --mark: #e0709a;
+  --plain: #8593a2;
+  --plain-2: #66758a;
+  --plain-3: #4b5a6b;
+  --better: #2f7fb5;
+  --worse: #b5661f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sheet: var(--sheet);
+  --color-card: var(--sheet);
+  --color-popover: var(--sheet);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--heavy);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--ring);
+  --color-light: var(--light);
+  --color-heavy: var(--heavy);
+  --color-own: var(--own);
+  --color-line: var(--line);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+/* Panels keep one strong colour in both themes, so white text always reads on them. */
+@theme {
+  --color-panel-light: #1f6da3;
+  --color-panel-heavy: #7a2e4d;
+  --color-panel-ink: #1b2430;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #1f74ad;
+    color: #ffffff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}

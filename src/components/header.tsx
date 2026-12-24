@@ -1,0 +1,62 @@
+"use client";
+
+import { useTheme } from "next-themes";
+import Link from "next/link";
+import { GearMark } from "@/components/marks";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
+import { useMounted } from "@/lib/browser";
+import { site } from "@/site";
+
+const LINKS = [
+  ["/#decide", "How it decides"],
+  ["/benchmark", "Benchmark"],
+  ["/#screens", "The page"],
+  ["/#providers", "Providers"],
+  ["/#storage", "Your data"],
+];
+
+export function Header() {
+  const { resolvedTheme, setTheme } = useTheme();
+  // The server cannot know the theme, so the first paint assumes light.
+  const mounted = useMounted();
+  const theme = mounted && resolvedTheme === "dark" ? "dark" : "light";
+  return (
+    <header className="sticky top-0 z-40 bg-background">
+      <div className="mx-auto flex h-18 max-w-[1440px] items-center gap-8 px-5 sm:px-8">
+        <Link href="/#top" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+          <GearMark />
+          modelgear
+        </Link>
+        <nav aria-label="Sections" className="ml-auto hidden gap-7 lg:flex">
+          {LINKS.map(([href, label]) => (
+            <Link key={href} href={href} className="font-medium underline-offset-4 hover:underline">
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <AnimatedThemeToggler
+            theme={theme}
+            onThemeChange={setTheme}
+            aria-label={theme === "dark" ? "Use the light theme" : "Use the dark theme"}
+            className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-muted [&_svg]:size-5"
+          />
+          {site.repo && (
+            <a
+              href={site.repo}
+              className="hidden h-11 items-center rounded-full px-4 font-medium hover:bg-muted sm:flex"
+            >
+              Source code
+            </a>
+          )}
+          <Link
+            href="/#install"
+            className="flex h-11 items-center rounded-full bg-foreground px-5 font-semibold text-background hover:bg-foreground/85"
+          >
+            Install
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
