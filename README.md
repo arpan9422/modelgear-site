@@ -23,6 +23,7 @@ Links to the site's address, the package and the documentation are set in [src/s
 |---|---|
 | Sections of the page | `src/components` |
 | The benchmark page and its graphs | `src/app/benchmark`, `src/components/charts.tsx` |
+| What the helpers may do, from modelgear's `docs/helpers.md` | `src/data/helpers.ts` |
 | Benchmark numbers, from modelgear's `bench/REPORT.md` | `src/data/benchmark.ts` |
 | Magic UI parts, some adapted | `src/components/ui` |
 | Colours | `src/app/globals.css` |

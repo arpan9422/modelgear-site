@@ -97,6 +97,7 @@
   --color-panel-light: #1f6da3;
   --color-panel-heavy: #7a2e4d;
   --color-panel-ink: #1b2430;
+  --color-panel-own: #48641e;
 }
 
 @layer base {

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import derailleur from "@/assets/photos/derailleur.jpg";
-import { Logo } from "@/components/marks";
 
 const EXTRAS: { title: string; text: ReactNode }[] = [
   {
@@ -24,27 +23,6 @@ const EXTRAS: { title: string; text: ReactNode }[] = [
   {
     title: "Keeps each conversation on one model",
     text: "Providers read a repeated conversation faster, and often charge less for it, when it stays in one place. modelgear switches only when that pays.",
-  },
-  {
-    title: "Hands whole tasks to other tools you pay for",
-    text: (
-      <>
-        <span className="mb-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold text-foreground">
-          {[
-            ["antigravity", "Antigravity"],
-            ["codex", "Codex"],
-            ["copilot", "Copilot"],
-          ].map(([name, label]) => (
-            <span key={name} className="flex items-center gap-2">
-              <Logo name={name} />
-              {label}
-            </span>
-          ))}
-        </span>
-        They run through their own official programs, on your own plan. They can only read your
-        project unless you allow more.
-      </>
-    ),
   },
   {
     title: "Remembers what your project needs",

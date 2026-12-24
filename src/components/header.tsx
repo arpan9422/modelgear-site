@@ -12,6 +12,7 @@ const LINKS = [
   ["/benchmark", "Benchmark"],
   ["/#screens", "The page"],
   ["/#providers", "Providers"],
+  ["/#helpers", "Helpers"],
   ["/#storage", "Your data"],
 ];
 
@@ -22,12 +23,12 @@ export function Header() {
   const theme = mounted && resolvedTheme === "dark" ? "dark" : "light";
   return (
     <header className="sticky top-0 z-40 bg-background">
-      <div className="mx-auto flex h-18 max-w-[1440px] items-center gap-8 px-5 sm:px-8">
+      <div className="mx-auto flex h-18 max-w-[1440px] items-center gap-4 px-5 sm:gap-8 sm:px-8">
         <Link href="/#top" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
           <GearMark />
           modelgear
         </Link>
-        <nav aria-label="Sections" className="ml-auto hidden gap-7 lg:flex">
+        <nav aria-label="Sections" className="ml-auto hidden gap-5 whitespace-nowrap lg:flex xl:gap-7">
           {LINKS.map(([href, label]) => (
             <Link key={href} href={href} className="font-medium underline-offset-4 hover:underline">
               {label}
@@ -44,7 +45,7 @@ export function Header() {
           {site.repo && (
             <a
               href={site.repo}
-              className="hidden h-11 items-center rounded-full px-4 font-medium hover:bg-muted sm:flex"
+              className="hidden h-11 items-center rounded-full px-4 font-medium whitespace-nowrap hover:bg-muted sm:flex lg:hidden xl:flex"
             >
               Source code
             </a>

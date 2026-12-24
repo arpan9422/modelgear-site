@@ -4,6 +4,7 @@ import { Extras } from "@/components/extras";
 import { Footer } from "@/components/footer";
 import { Gears } from "@/components/gears";
 import { Header } from "@/components/header";
+import { Helpers } from "@/components/helpers";
 import { Hero } from "@/components/hero";
 import { Install } from "@/components/install";
 import { Providers } from "@/components/providers";
@@ -21,6 +22,7 @@ export default function Page() {
         <Bench />
         <Screens />
         <Providers />
+        <Helpers />
         <Extras />
         <Storage />
         <Install />
