@@ -1,7 +1,7 @@
 import { site } from "@/site";
 
 const LINKS = [
-  ["Source code", site.repo],
+  ["GitHub", site.repo],
   ["Package", site.pypi],
   ["Documentation", site.docs],
 ].filter(([, href]) => href);
