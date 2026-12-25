@@ -12,7 +12,13 @@ const description =
 export const metadata: Metadata = {
   title: "Benchmark: modelgear",
   description,
-  openGraph: { title: "Benchmark: modelgear", description, type: "website" },
+  openGraph: {
+    title: "Benchmark: modelgear",
+    description,
+    type: "website",
+    // These settings replace the shared ones, so the picture has to be named again.
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
+  },
 };
 
 const dollars = (value: number) => `$${value.toFixed(2)}`;
