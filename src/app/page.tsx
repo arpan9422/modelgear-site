@@ -1,6 +1,7 @@
 import { Bench } from "@/components/bench";
 import { Decide } from "@/components/decide";
 import { Extras } from "@/components/extras";
+import { Film } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Gears } from "@/components/gears";
 import { Header } from "@/components/header";
@@ -17,6 +18,7 @@ export default function Page() {
       <Header />
       <main className="mx-auto grid max-w-[1440px] gap-28 px-3 sm:px-5 md:gap-40">
         <Hero />
+        <Film />
         <Decide />
         <Gears />
         <Bench />
